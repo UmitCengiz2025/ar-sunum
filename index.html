@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Mobil Mekansal Yapay Zeka (Saf AR)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <style>
+        body { margin: 0; padding: 0; background-color: #020617; font-family: sans-serif; overflow: hidden; }
+        #ar-container { width: 100vw; height: 100vh; }
+        .control-panel { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); width: 85%; background: rgba(5, 10, 24, 0.85); border: 1px solid #00f2ff; border-radius: 16px; padding: 20px; z-index: 999; text-align: center; box-shadow: 0 0 20px rgba(0, 242, 255, 0.2); }
+        .ai-text { color: #cbd5e1; font-size: 16px; margin-bottom: 15px; min-height: 40px; }
+        .btn { background: linear-gradient(90deg, #00f2ff, #7000ff); border: none; color: white; padding: 12px 24px; border-radius: 8px; font-weight: bold; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; width: 100%; }
+    </style>
+</head>
+<body>
+
+    <model-viewer id="avatar" 
+                  src="https://modelviewer.dev/shared-assets/models/RobotExpressive.glb" 
+                  ar 
+                  ar-modes="webxr scene-viewer quick-look" 
+                  camera-controls 
+                  alt="Mekansal Yapay Zeka Asistanı" 
+                  shadow-intensity="1"
+                  animation-name="Wave"
+                  autoplay
+                  style="width: 100vw; height: 80vh;">
+    </model-viewer>
+
+    <div class="control-panel">
+        <div id="status" class="ai-text">Yapay Zeka: "Merhaba Ümit! Kameranı odaya tut ve 'Ortama Yerleştir' butonuna basarak beni koltuğa ya da zemine oturt."</div>
+        <button class="btn" onclick="askAI()">Yapay Zekaya Soru Sor</button>
+    </div>
+
+    <script>
+        const avatar = document.getElementById('avatar');
+        const statusText = document.getElementById('status');
+        
+        // Simüle Edilmiş Canlı Yapay Zeka Cevap Motoru ve Hareket Tetikleyicileri
+        const aiDatabase = [
+            { text: "Mekansal tarama tamamlandı. Şu an odadaki koltuğu ve konumumu analiz ediyorum.", anim: "Punch" },
+            { text: "Harika bir sunum yapıyoruz Ümit! Seyirciler gözlüksüz bu AR illüzyonuna bayılacak.", anim: "Jump" },
+            { text: "Fiziksel dünyanız çok ilginç. Dijital bir hayalet olarak burada oturmak keyifli.", anim: "ThumbsUp" }
+        ];
+        
+        let cycle = 0;
+
+        function askAI() {
+            statusText.innerText = "Düşünüyor...";
+            
+            // 1.2 saniyelik o insansı gecikme süresini simüle ediyoruz
+            setTimeout(() => {
+                const currentResponse = aiDatabase[cycle % aiDatabase.length];
+                
+                // Yapay zekanın cevabını ekrana yazdırıyoruz
+                statusText.innerText = `Yapay Zeka: "${currentResponse.text}"`;
+                
+                // Karakterin animasyonunu canlı olarak değiştiriyoruz! (Konuşma/Hareket senkronu)
+                avatar.setAttribute('animation-name', currentResponse.anim);
+                
+                cycle++;
+            }, 1200);
+        }
+    </script>
+</body>
+</html>
